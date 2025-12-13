@@ -1,0 +1,218 @@
+/* --- Variables de Design --- */
+:root {
+    --color-primary: #1D396F; /* Bleu foncé du logo */
+    --color-accent: #5C5C5D; /* Bleu électrique pour les accents et CTA */
+    --color-text: #333; /* Gris foncé pour le texte */
+    --color-background: #f8f8f8; /* Fond blanc cassé / Gris très clair */
+    --color-light-gray: #e0e0e0; /* Gris clair pour les séparateurs */
+    --font-family: 'Manrope', sans-serif;
+}
+
+.gugi-regular {
+    font-family: "Gugi", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+  
+  
+  
+  
+/* --- Base & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    line-height: 1.6;
+    text-align: center; /* Pour centrer le contenu principal (Héros) */
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+/* --- Navigation (Header) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    border-bottom: 1px solid var(--color-light-gray);
+    background: #fff; /* Fond légèrement plus blanc pour le contraste */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+}
+
+.logo-icon {
+    /* Dimensions basées sur le logo fourni */
+    width: 30px; 
+    height: 30px;
+    margin-right: 8px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+    /* La couleur principale peut être retirée ici ou laissée pour une couleur de secours */
+    color: initial; /* Assurez-vous que la couleur par défaut n'écrase pas les couleurs spécifiques */
+}
+
+
+/* --- NOUVELLES RÈGLES POUR LES COULEURS SPÉCIFIQUES --- */
+
+/* Couleur et Police pour "Virtua" */
+.logo-virtua {
+    color: #1D396F; /* Bleu foncé */
+    font-family: 'Gugi', sans-serif; /* Application de la nouvelle police */
+}
+
+/* Couleur et Police pour "Look" */
+.logo-look {
+    color: #5C5C5D; /* Gris foncé */
+    font-family: 'Gugi', sans-serif; /* Application de la nouvelle police */
+}
+
+.nav-links a {
+    margin-left: 20px;
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+/* --- Boutons CTA --- */
+
+.cta-button {
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.2s;
+    /* font-family: 'Gugi', sans-serif;  */
+}
+
+/* ÉTAT PAR DÉFAUT : GRIS CLAIR (Vous avez dit "gris" par défaut) */
+.primary-nav {
+    background-color: #1D396F; 
+    color: #ffffff;
+    border: 1px solid var(--color-light-gray); /* Optionnel: pour un meilleur look */
+}
+
+/* ÉTAT AU SURVOL : BLEU */
+.primary-nav:hover {
+    background-color: #5C5C5D;
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.primary-hero {
+    background: linear-gradient(45deg, var(--color-accent), var(--color-primary));
+    color: white;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px #1d396f(0, 191, 255, 0.4);
+}
+
+.primary-hero:hover {
+    color: white;
+    box-shadow: 0 6px 20px #5C5C5D(0, 191, 255, 0.6);
+}
+
+/* --- Section Héros (Contenu Principal) --- */
+.hero-section {
+    padding: 4rem 10%;
+    min-height: 80vh; /* Pour s'assurer que le contenu est bien centré */
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+.highlight {
+    color: var(--color-accent);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: #666;
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Avatar & Placeholder --- */
+.avatar-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: auto; /* Ajustez selon l'image/modèle 3D */
+    margin: 30px auto;
+    padding: 20px;
+    border: 2px solid var(--color-light-gray); /* Bordure fine et épurée */
+    border-radius: 10px;
+    overflow: hidden;
+    /* Simulation de l'effet lumineux futuriste */
+    box-shadow: 0 0 15px rgba(0, 191, 255, 0.1);
+}
+
+.avatar-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Placeholder - Remplacez par votre modèle 3D */
+    opacity: 0.8; 
+}
+
+.login-link {
+    margin-top: 20px;
+    font-size: 0.95rem;
+}
+
+/* --- Responsive de Base --- */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding-bottom: 10px;
+    }
+    .nav-links {
+        margin: 10px 0;
+    }
+    .nav-links a {
+        margin: 0 10px;
+    }
+    .primary-nav {
+        margin-top: 10px;
+    }
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+}

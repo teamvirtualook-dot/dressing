@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VirtuaLook - Mon Atelier Dressing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gugi&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing_page.css"> 
+    <link rel="stylesheet" href="dressing_page.css"> 
+</head>
+<body>
+
+    <header class="navbar app-header">
+        <div class="logo">
+            <span class="logo-text">
+                <span class="logo-virtua">Virtua</span><span class="logo-look">Look</span>
+            </span>
+        </div>
+        <div class="header-actions">
+            <a href="landing_page.html" class="nav-back-link">← Retour à l'accueil</a>
+            <button class="action-button primary-action">Sauvegarder la Tenue</button>
+            <button class="action-button secondary-action">Planifier</button>
+        </div>
+    </header>
+
+    <div class="dressing-workspace">
+        
+        <aside class="catalogue-panel">
+            <h3>Mon Dressing Virtuel</h3>
+            
+            <div class="filter-controls">
+                <input type="text" placeholder="Rechercher..." class="search-input">
+            </div>
+
+            <nav class="categories-list">
+                <a href="#" class="category-item active">Hauts</a>
+                <a href="#" class="category-item">Bas</a>
+                <a href="#" class="category-item">Robes</a>
+                <a href="#" class="category-item">Chaussures</a>
+                <a href="#" class="category-item">Acc.</a>
+            </nav>
+
+            <div class="item-grid">
+                <div class="item-card item-placeholder">Tee-shirt Blanc</div>
+                <div class="item-card item-placeholder">Chemise Bleue</div>
+                <div class="item-card item-placeholder">Pull Hiver</div>
+                <div class="item-card item-placeholder">Jean Slim</div>
+                <div class="item-card item-placeholder">Manteau</div>
+                <div class="item-card item-placeholder">Robe Soirée</div>
+            </div>
+            
+        </aside>
+
+        <main class="avatar-atelier">
+            <div class="atelier-header">
+                <h2>L'Atelier d'Essayage</h2>
+                <div class="avatar-info">
+                    <button class="control-btn">Modifier mon avatar</button>
+                </div>
+            </div>
+            
+            <div id="avatar-container" class="avatar-view-container">
+    
+                
+                <img id="avatar-base" src="images/Avatar_base.png" alt="Mon Avatar" class="clothing-layer" style="z-index: 0;">
+
+                <div class="view-controls">
+                    <button id="clear-outfit-btn" class="control-btn subtle-control">Tout enlever</button>
+                    <button class="control-btn subtle-control">Détails de la Tenue</button>
+                </div>
+            </div>
+        </main>
+
+    </div>
+    
+    <script src="dressing_items.js"></script>
+    <script src="get_dress.js"></script>    
+    
+
+</body>
+</html>

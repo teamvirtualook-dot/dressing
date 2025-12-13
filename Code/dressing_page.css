@@ -1,0 +1,252 @@
+/* --- Styles Spécifiques au Dressing Page --- */
+
+/* Utiliser les variables définies dans landing_page.css */
+
+/* --- Base & Layout pour l'Application --- */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background-color: var(--color-background); /* Le fond très clair de la landing page */
+}
+
+/* En-tête de l'application (style navbar de la landing page) */
+.app-header {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-light-gray);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05); /* Ombre très subtile */
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.nav-back-link {
+    margin-right: 20px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.action-button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 10px;
+    transition: opacity 0.2s;
+}
+
+.primary-action {
+    /* Style du CTA principal de la landing page */
+    background: var(--color-accent); 
+    color: white;
+}
+
+.secondary-action {
+    background-color: var(--color-light-gray);
+    color: var(--color-text);
+}
+
+.secondary-action:hover {
+    background-color: var(--color-light-gray);
+}
+
+
+/* --- Workspace Layout (CSS Grid) --- */
+.dressing-workspace {
+    display: grid;
+    /* Panneau de 280px pour le catalogue, le reste pour l'atelier */
+    grid-template-columns: 280px 1fr; 
+    flex-grow: 1; 
+    height: calc(100vh - 60px); /* Hauteur restante après l'header */
+    overflow: hidden;
+}
+
+/* --- Panneau du Catalogue (Gauche) --- */
+.catalogue-panel {
+    background-color: #ffffff; 
+    border-right: 1px solid var(--color-light-gray);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.catalogue-panel h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.filter-controls {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid var(--color-light-gray);
+    border-radius: 25px; /* Forme de pilule pour un look moderne */
+    font-size: 0.95rem;
+}
+
+/* Liste des Catégories (Filtres en haut du panneau) */
+.categories-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--color-light-gray);
+    padding-bottom: 15px;
+}
+
+.category-item {
+    padding: 6px 12px;
+    border-radius: 4px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.category-item.active {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* Grille des Articles */
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px;
+}
+
+.item-card {
+    height: 150px;
+    background-color: white; 
+    border: 1px solid var(--color-light-gray);
+    border-radius: 6px;
+    text-align: center;
+    line-height: 150px; 
+    cursor: pointer;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    font-size: 0.85rem;
+    color: #999; /* Texte placeholder plus discret */
+    overflow: hidden;
+}
+
+.item-card:hover {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 5px rgba(0, 191, 255, 0.5);
+}
+
+
+/* --- Atelier de l'Avatar (Centre) --- */
+.avatar-atelier {
+    background-color: #f0f0f0; /* Gris clair neutre pour la zone de travail */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.atelier-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--color-light-gray);
+    margin-bottom: 15px;
+}
+
+.atelier-header h2 {
+    font-size: 1.8rem;
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+.avatar-view-container {
+    flex-grow: 1; /* Prend l'espace restant */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: white; 
+    border: 2px solid var(--color-light-gray);
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.avatar-placeholder-img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    opacity: 0.9;
+}
+
+.view-controls {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.subtle-control {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--color-text);
+    padding: 8px 15px;
+    border-radius: 20px; /* Style de pilule */
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.subtle-control:hover {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+/* --- Styles pour la Superposition 2D --- */
+
+/* 1. Le conteneur doit être la référence pour le positionnement absolu */
+#avatar-container {
+    /* Centrage du contenu dans le flex-container */
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    /* Le 'position: relative' est crucial ici */
+    position: relative; 
+}
+
+/* 2. La classe 'clothing-layer' est appliquée à tous les calques (base et vêtements) */
+.clothing-layer {
+    position: absolute;
+    /* Assurez-vous que les images ne dépassent pas */
+    max-width: 90%; 
+    max-height: 90%;
+    /* Positionnement au centre du conteneur */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    object-fit: contain;
+    /* Important : retirez 'opacity: 0.9' si vous voulez des couleurs vives */
+}
+
+/* --- Responsive Adapté à l'Application --- */
+@media (max-width: 900px) {
+    .dressing-workspace {
+        grid-template-columns: 1fr; 
+    }
+    .catalogue-panel {
+        max-height: 300px; 
+        border-right: none;
+        border-bottom: 1px solid var(--color-light-gray);
+    }
+    .avatar-atelier {
+        padding: 10px;
+    }
+    .atelier-header h2 {
+        font-size: 1.5rem;
+    }
+}

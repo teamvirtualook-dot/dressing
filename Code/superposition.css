@@ -1,0 +1,32 @@
+header{
+    background-color: #ffffff;
+    position: relative;
+    height: 100px;
+    top: 0;
+}
+header img{
+    width: 50px;
+}
+.avatar-container {
+    /* Le conteneur principal doit être positionné */
+    position: relative; 
+    width: 300px; /* Largeur de l'avatar */
+    height: 600px; /* Hauteur de l'avatar */
+    margin: 50px;
+}
+
+.clothing-layer {
+    /* TOUS les calques (base et vêtements) doivent être positionnés en ABSOLU */
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%; /* Ils doivent tous avoir la même taille que le conteneur */
+    height: 100%;
+}
+
+/* Le z-index gérera l'ordre de superposition : */
+/* 0: Corps */
+/* 1: Pantalons */
+/* 2: T-shirts/Chemises */
+/* 3: Vestes */
+/* 4: Accessoires */
